@@ -1,0 +1,6 @@
+# Only the source is uploaded; Vercel installs dependencies and builds it.
+node_modules
+dist
+.vercel
+*.tsbuildinfo
+.env*

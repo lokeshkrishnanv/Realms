@@ -1,0 +1,168 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Realms — Strategy Reimagined</title>
+    <meta
+      name="description"
+      content="Realms is a two-player strategy game played across two linked boards. Occupy all four objective nodes at once, or capture every enemy piece, against a search-based AI, then study every match and test the game's balance."
+    />
+    <meta name="theme-color" content="#171615" />
+    <meta name="color-scheme" content="dark light" />
+
+    <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-32.png?v=2" type="image/png" sizes="32x32" />
+    <link rel="icon" href="./favicon-16.png?v=2" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" sizes="180x180" />
+    <link rel="manifest" href="./site.webmanifest?v=2" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://play-realms.vercel.app/" />
+    <link rel="canonical" href="https://play-realms.vercel.app/" />
+    <meta property="og:site_name" content="Realms" />
+    <meta property="og:title" content="Realms — Strategy Reimagined" />
+    <meta
+      property="og:description"
+      content="Two boards, one move. A two-board strategy game against a minimax AI opponent, with match analysis and a balance-testing lab."
+    />
+    <meta property="og:image" content="https://play-realms.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="The two Realms boards, the Surface and the Shadow, with both armies in their starting positions" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Realms — Strategy Reimagined" />
+    <meta name="twitter:description" content="Two boards, one move. A two-board strategy game against a minimax AI opponent." />
+    <meta name="twitter:image" content="https://play-realms.vercel.app/og-image.png" />
+
+    <script src="/boot-theme.js"></script>
+    <style>
+      /* Branded loader - shown until the app, its typefaces and the first board are ready. */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        background: #171615;
+        color: #ede7dd;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        transition: opacity 320ms ease-out;
+      }
+      .theme-light #boot {
+        background: #f1ece3;
+        color: #1d1a16;
+      }
+      #boot.done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot .mark {
+        width: 76px;
+        height: 76px;
+        overflow: visible;
+      }
+      #boot .a,
+      #boot .b {
+        fill: none;
+        stroke-width: 2.4;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      #boot .a {
+        stroke: currentColor;
+        animation: boot-a 1100ms cubic-bezier(0.6, 0, 0.2, 1) infinite alternate;
+      }
+      #boot .b {
+        stroke: currentColor;
+        opacity: 0.45;
+        animation: boot-b 1100ms cubic-bezier(0.6, 0, 0.2, 1) infinite alternate;
+      }
+      #boot .n {
+        fill: #c9a24f;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: boot-n 1100ms cubic-bezier(0.6, 0, 0.2, 1) infinite alternate;
+      }
+      @keyframes boot-a {
+        from { transform: translate(-3px, 2px); }
+        to { transform: translate(2px, -2px); }
+      }
+      @keyframes boot-b {
+        from { transform: translate(3px, -2px); }
+        to { transform: translate(-2px, 2px); }
+      }
+      @keyframes boot-n {
+        from { transform: scale(0.4) rotate(0deg); opacity: 0.3; }
+        to { transform: scale(1) rotate(90deg); opacity: 1; }
+      }
+      #boot .word {
+        margin-top: 18px;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 22px;
+        letter-spacing: 0.04em;
+        text-align: center;
+      }
+      #boot .bar {
+        width: 120px;
+        height: 2px;
+        margin: 14px auto 0;
+        background: rgb(127 120 110 / 0.25);
+        overflow: hidden;
+      }
+      #boot .bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: #c9a24f;
+        transition: width 260ms ease-out;
+      }
+      #boot .msg {
+        min-height: 18px;
+        margin-top: 12px;
+        font-size: 13px;
+        opacity: 0.65;
+        text-align: center;
+      }
+      #boot .actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+      #boot button {
+        margin-top: 10px;
+        padding: 6px 14px;
+        border: 1px solid #c9a24f;
+        border-radius: 5px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .a,
+        #boot .b,
+        #boot .n {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot" role="status" aria-live="polite" aria-label="Loading Realms">
+      <div>
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="a" x="3.5" y="9.5" width="15" height="15" rx="1.5" />
+          <rect class="b" x="13.5" y="5.5" width="15" height="15" rx="1.5" />
+          <path class="n" d="M16 11.2 L19.8 15 L16 18.8 L12.2 15 Z" />
+        </svg>
+        <div class="word">Realms</div>
+        <div class="bar"><i></i></div>
+        <div class="msg"></div>
+      </div>
+    </div>
+    <script src="/boot-loader.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

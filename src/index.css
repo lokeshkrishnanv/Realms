@@ -1,0 +1,398 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/*
+ * REALMS design system
+ * ----------------------
+ * Warm, material palette: charcoal (dark) / paper (light) surfaces, one brass
+ * accent shared with the objective inlays and piece trim, and two restrained
+ * team colours (cobalt for Blue, amethyst for Purple). Colour is carried by the
+ * boards and pieces; the interface stays quiet so the game is the focus.
+ *
+ * Use the semantic utilities: bg-bg, bg-elev, bg-sunken, border-line,
+ * border-line-strong, text-fg, text-fg-2, text-fg-3, text-accent, bg-accent,
+ * text-team-blue, text-team-purple, text-dim-surface, text-dim-shadow,
+ * text-good, text-bad, text-warn, font-display, font-sans, font-mono.
+ */
+
+@custom-variant dark (&:where(.theme-dark, .theme-dark *));
+
+:root {
+  --topbar-h: 56px;
+}
+
+:root,
+.theme-dark {
+  color-scheme: dark;
+  --bg: #171615;
+  --bg-elev: #1f1e1c;
+  --bg-elev-2: #282624;
+  --bg-sunken: #121110;
+  --line: rgb(240 230 214 / 0.085);
+  --line-strong: rgb(240 230 214 / 0.16);
+  --text: #ede7dd;
+  --text-2: #b9b0a3;
+  --text-3: #968d82; /* >= 4.6:1 on every dark surface */
+  --accent: #c9a24f;
+  --accent-strong: #ddb963;
+  --accent-fg: #1b1608;
+  --accent-soft: rgb(201 162 79 / 0.14);
+  --team-blue: #6f9cf0;
+  --team-blue-soft: rgb(111 156 240 / 0.14);
+  --team-purple: #b593ee;
+  --team-purple-soft: rgb(181 147 238 / 0.14);
+  --dim-surface: #8fb0cf;
+  --dim-shadow: #a796c4;
+  --good: #7fb487;
+  --bad: #db7a62;
+  --warn: #d7ae55;
+  --focus: #ddb963;
+  --shadow-1: 0 1px 0 rgb(0 0 0 / 0.35);
+  --shadow-2: 0 12px 32px -18px rgb(0 0 0 / 0.75);
+  --skeleton: rgb(240 230 214 / 0.06);
+  --skeleton-hi: rgb(240 230 214 / 0.11);
+}
+
+.theme-light {
+  color-scheme: light;
+  --bg: #f1ece3;
+  --bg-elev: #f9f6f0;
+  --bg-elev-2: #ffffff;
+  --bg-sunken: #e7e0d4;
+  --line: rgb(46 36 24 / 0.11);
+  --line-strong: rgb(46 36 24 / 0.2);
+  --text: #1d1a16;
+  --text-2: #4d463c;
+  --text-3: #70685c; /* >= 4.6:1 on every light surface */
+  --accent: #876320; /* brass that still reads as text: >= 4.6:1, and 5.3:1 under the button label */
+  --accent-strong: #74541a;
+  --accent-fg: #fffaf0;
+  --accent-soft: rgb(135 99 32 / 0.12);
+  --team-blue: #2c5bc4;
+  --team-blue-soft: rgb(44 91 196 / 0.1);
+  --team-purple: #7240c2;
+  --team-purple-soft: rgb(114 64 194 / 0.1);
+  --dim-surface: #3f6a93;
+  --dim-shadow: #6a568e;
+  --good: #3a7646;
+  --bad: #b24a32;
+  --warn: #8a6310;
+  --focus: #876320;
+  --shadow-1: 0 1px 0 rgb(60 45 20 / 0.08);
+  --shadow-2: 0 14px 30px -20px rgb(60 45 20 / 0.45);
+  --skeleton: rgb(46 36 24 / 0.07);
+  --skeleton-hi: rgb(46 36 24 / 0.12);
+}
+
+@theme inline {
+  --font-display: "Fraunces Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "IBM Plex Sans Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-elev-2: var(--bg-elev-2);
+  --color-sunken: var(--bg-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-team-blue: var(--team-blue);
+  --color-team-blue-soft: var(--team-blue-soft);
+  --color-team-purple: var(--team-purple);
+  --color-team-purple-soft: var(--team-purple-soft);
+  --color-dim-surface: var(--dim-surface);
+  --color-dim-shadow: var(--dim-shadow);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+
+  /* Legacy names kept so pages keep working while they migrate. */
+  --color-ink-950: var(--bg-sunken);
+  --color-ink-900: var(--bg-elev);
+  --color-ink-850: var(--bg-elev);
+  --color-ink-800: var(--bg-elev-2);
+  --color-ink-700: var(--bg-elev-2);
+  --color-ink-600: var(--line-strong);
+  --color-node: var(--accent);
+  --color-node-deep: var(--accent-strong);
+
+  --animate-fade-in: fade-in 180ms ease-out both;
+  --animate-rise-in: rise-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-scale-in: scale-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-phase-in: phase-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-phase-out: phase-out 420ms ease-in forwards;
+  --animate-capture: capture-sink 360ms ease-in forwards;
+  --animate-land: land 220ms cubic-bezier(0.3, 0.7, 0.3, 1);
+  --animate-recruit-in: recruit-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-recruit-ring: recruit-ring 900ms ease-out forwards;
+  --animate-premove-flash: premove-flash 640ms ease-out forwards;
+  --animate-low-time: low-time 1s ease-in-out infinite;
+  --animate-think: think 1.2s ease-in-out infinite;
+  /* Kept for older components; intentionally subtle. */
+  --animate-slide-up: rise-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-node-pulse: none;
+  --animate-shield: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sink-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(4px); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes scale-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(4px) scale(0.985); }
+}
+@keyframes shimmer {
+  0% { background-position: 120% 0; }
+  100% { background-position: -20% 0; }
+}
+@keyframes phase-in {
+  from { opacity: 0; transform: translateY(-14%) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes phase-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-18%) scale(0.92); }
+}
+@keyframes capture-sink {
+  from { opacity: 0.9; transform: none; }
+  to { opacity: 0; transform: translateY(10%) scale(0.9); }
+}
+@keyframes land {
+  0% { transform: translateY(-5%); }
+  70% { transform: translateY(1%); }
+  100% { transform: none; }
+}
+/* A recruited piece rises onto its square; a ring turns from its old team's colour to its new team's. */
+@keyframes recruit-in {
+  from { opacity: 0; transform: translateY(18%) scale(0.8); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes recruit-ring {
+  0% { opacity: 0; transform: scale(0.55); border-color: var(--recruit-from); }
+  35% { opacity: 1; transform: scale(0.86); border-color: var(--recruit-from); }
+  100% { opacity: 0; transform: scale(1.12); border-color: var(--recruit-to); }
+}
+/* A planned move playing itself: a brass ring opening out from where it landed. */
+@keyframes premove-flash {
+  0% { opacity: 0.95; transform: scale(0.5); }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+/* A clock under the low-time mark. */
+@keyframes low-time {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes think {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  html {
+    background: var(--bg);
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'kern' 1;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* A quiet surface. Prefer spacing and hairlines over boxing everything. */
+  .panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .surface-sunken {
+    background: var(--bg-sunken);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  /* Small caps section label. */
+  .panel-title {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+  .kbd {
+    display: inline-block;
+    min-width: 1.4em;
+    padding: 0 0.35em;
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: var(--bg-elev-2);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text-2);
+  }
+  .hairline {
+    border-color: var(--line);
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Skeletons: same box as the content they stand in for. */
+  .skeleton {
+    background: linear-gradient(90deg, var(--skeleton) 0%, var(--skeleton-hi) 45%, var(--skeleton) 90%);
+    background-size: 220% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: 4px;
+  }
+
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  /* 2D board squares (fallback renderer). */
+  .sq-surface-light { background: #dfe6ec; }
+  .sq-surface-dark { background: #8ea3b8; }
+  .sq-shadow-light { background: #6d6080; }
+  .sq-shadow-dark { background: #463c58; }
+
+  /* Frames: flat wood tones; a lit top edge and a darker lower lip give the depth. */
+  .board-frame-surface {
+    background: #c9b28a;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -2px 0 rgb(120 90 50 / 0.35), 0 1px 0 rgb(0 0 0 / 0.25), var(--shadow-2);
+  }
+  .board-frame-shadow {
+    background: #3a2f2a;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), inset 0 -2px 0 rgb(0 0 0 / 0.35), 0 1px 0 rgb(0 0 0 / 0.35), var(--shadow-2);
+  }
+
+  /* Objective inlay (2D): a brass ring set into the square. */
+  .objective-node {
+    border-radius: 9999px;
+    box-shadow:
+      0 0 0 2px #b8913e,
+      inset 0 0 0 1px rgb(255 240 200 / 0.45),
+      inset 0 2px 4px rgb(0 0 0 / 0.25);
+    background: rgb(215 177 92 / 0.16);
+  }
+
+  .legal-dot {
+    width: 26%;
+    height: 26%;
+    border-radius: 9999px;
+  }
+  .legal-ring {
+    position: absolute;
+    inset: 5%;
+    border-radius: 9999px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion preferences                                                  */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-animations *,
+.no-animations *::before,
+.no-animations *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+}
